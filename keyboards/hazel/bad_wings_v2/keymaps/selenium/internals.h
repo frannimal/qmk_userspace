@@ -121,29 +121,25 @@
 #endif
 
 // Modifier aliases (swapped for Mac)
+#define _ALT_T LALT_T
+#define _ALT   KC_LALT
 #ifdef MAC_MODIFIERS
-#    define _GUI_T LALT_T
+#    define _GUI_T LCTL_T
 #    define _CTL_T LGUI_T
-#    define _ALT_T LCTL_T
-#    define _GUI   KC_LALT
+#    define _GUI   KC_LCTL
 #    define _CTL   KC_LGUI
-#    define _ALT   KC_LCTL
+#    define _WMOD  LALT_T
 #else
 #    define _GUI_T LGUI_T
 #    define _CTL_T LCTL_T
-#    define _ALT_T LALT_T
 #    define _GUI   KC_LGUI
 #    define _CTL   KC_LCTL
-#    define _ALT   KC_LALT
+#    define _WMOD  LCTL_T
 #endif
 
 // OS-aware shortcut prefix: Cmd on Mac, Ctrl elsewhere.
 // AS() further adapts the keycode to the active host keyboard layout.
-#ifdef MAC_MODIFIERS
-#    define _SC(kc) G(AS(kc))
-#else
-#    define _SC(kc) C(AS(kc))
-#endif
+#define _SC(kc) _CTL_T(AS(kc))
 
 #define SC_UNDO  _SC(Z)
 #define SC_CUT   _SC(X)
@@ -153,6 +149,15 @@
 #define SC_CTL_W _SC(W)
 #define SC_SAVE  _SC(S)
 #define SC_ALL   _SC(A)
+#define SC_NEWT  _SC(T)
+#define SC_DUPL  _SC(D)
+#define SC_LOCA  _SC(L)
+#define SC_FIND  _SC(F)
+
+#define SC_WBSP  _WMOD(KC_BSPC)
+#define SC_WPRE  _WMOD(KC_LEFT)
+#define SC_WNEX  _WMOD(KC_RIGHT)
+#define SC_WDEL  _WMOD(KC_DEL)
 
 // Home-row mods (enabled for HT_HOME_ROW_MODS, HT_TWO_THUMB_KEYS and HT_ARSENIK)
 #if defined HT_HOME_ROW_MODS || defined HT_TWO_THUMB_KEYS || defined HT_ARSENIK
