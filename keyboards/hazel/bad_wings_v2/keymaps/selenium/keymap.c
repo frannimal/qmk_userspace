@@ -24,6 +24,11 @@ enum custom_keycodes {
     VIM_NEXT,           // Alt+Right; morphs to Grave when LAlt/LGUI is held
     SHIFT_CAPS,         // one-shot Shift; toggles Caps Word when Shift is held
     DRAG_SCROLL = SAFE_RANGE, // toggle trackpad scroll mode
+    MACOS = SAFE_RANGE, // toggle macOS mode
+    WRD_BSP,             // Word backspace
+    WRD_LFT,             // Word left
+    WRD_RGT,             // Word right
+    WRD_DEL,             // Word delete
 };
 
 // QMK implementation of the Selenium specification.
@@ -65,7 +70,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [_vim_nav] = SELENIUM_LAYOUT(
         __,  XX,       SC_CTL_W,  VIM_PREV,   VIM_NEXT,  SC_NEWT,        KC_HOME,  KC_PGDN,  KC_PGUP,  KC_END,   TO(_nav_lock),  __,
         __,  SC_ALL,   SC_SAVE,   S(KC_TAB),  KC_TAB,    SC_DUPL,        KC_LEFT,  KC_DOWN,  KC_UP,    KC_RGHT,  SC_LOCA,        __,
-        __,  SC_UNDO,  SC_CUT,    SC_COPY,    SC_PASTE,  SC_REDO,        SC_WBSP,  SC_WPRE,  SC_WNEX,  SC_WDEL,  SC_FIND,        __,
+        __,  SC_UNDO,  SC_CUT,    SC_COPY,    SC_PASTE,  SC_REDO,        WRD_BSP,  WRD_LFT,  WRD_RGT,  WRD_DEL,  SC_FIND,        __,
 
                     VIM_LTHUMB_TUCK,  LT(_fn_media, KC_DEL),  __,        __,  MO(_fn_media),  NAV_RTHUMB_TUCK
     ),
@@ -90,7 +95,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
     // 6. FnMedia layer -- F1..12 + media controls + modifiers on right homerow
     [_fn_media] = SELENIUM_LAYOUT(
-        __,  KC_F1,  KC_F2,   KC_F3,   KC_F4,   XX,        XX,  KC_MPRV,          KC_VOLU,          KC_BRIU,        KC_SCRL,          __,
+        __,  KC_F1,  KC_F2,   KC_F3,   KC_F4,   MACOS,     XX,  KC_MPRV,          KC_VOLU,          KC_BRIU,        KC_SCRL,          __,
         __,  KC_F5,  KC_F6,   KC_F7,   KC_F8,   XX,        XX,  _ALT_T(KC_MPLY),  _CTL_T(KC_MUTE),  _GUI_T(KC_NO),  LSFT_T(KC_PSCR),  __,
         __,  KC_F9,  KC_F10,  KC_F11,  KC_F12,  XX,        XX,  KC_MNXT,          KC_VOLD,          KC_BRID,        KC_INS,           __,
 
@@ -278,6 +283,19 @@ static void sym_altgr_release(void) {
 }
 #endif
 
+// macOS variations
+
+bool is_mac_mode = false;
+
+void word_sc_mod(uint16_t keycode) {
+    uint16_t mod = is_mac_mode ? KC_LALT : KC_LCTL;
+    register_mods(MOD_BIT(mod));
+    tap_code(keycode);
+    unregister_mods(MOD_BIT(mod));
+}
+
+// MOUSE
+
 // Activate mouse layer when trackpad is touched
 void pointing_device_init_user(void) {
     set_auto_mouse_layer(7);
@@ -334,6 +352,31 @@ layer_state_t layer_state_set_user(layer_state_t state) {
 }
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+
+    // Manual macOS mode switch
+    if (keycode == MACOS && record->event.pressed) {
+        is_mac_mode = !is_mac_mode;
+        keymap_config.swap_lctl_lgui = is_mac_mode;
+        keymap_config.swap_rctl_rgui = is_mac_mode;
+    }
+
+    // OS-dependent stuff
+    if (record->event.pressed) {
+        switch (keycode) {
+            case WRD_LFT:
+                word_sc_mod(KC_LEFT);
+                return false;
+            case WRD_RGT:
+                word_sc_mod(KC_RIGHT);
+                return false;
+            case WRD_BSP:
+                word_sc_mod(KC_BSPC);
+                return false;
+            case WRD_DEL:
+                word_sc_mod(KC_DEL);
+                return false;
+        }
+    }
 
     // Toggle scroll mode when tapping DRAG_SCROLL
     if (keycode == DRAG_SCROLL && record->event.pressed) {

@@ -139,7 +139,11 @@
 
 // OS-aware shortcut prefix: Cmd on Mac, Ctrl elsewhere.
 // AS() further adapts the keycode to the active host keyboard layout.
-#define _SC(kc) _CTL_T(AS(kc))
+#ifdef MAC_MODIFIERS
+#    define _SC(kc) G(AS(kc))
+#else
+#    define _SC(kc) C(AS(kc))
+#endif
 
 #define SC_UNDO  _SC(Z)
 #define SC_CUT   _SC(X)
