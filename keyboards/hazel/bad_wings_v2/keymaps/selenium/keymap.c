@@ -300,7 +300,7 @@ void word_sc_mod(uint16_t keycode) {
 void pointing_device_init_user(void) {
     set_auto_mouse_layer(7);
     set_auto_mouse_enable(true); // always required before the auto mouse feature will work
-    pointing_device_set_cpi(512);
+    pointing_device_set_cpi(896);
 }
 
 // Scroll mode behavior
