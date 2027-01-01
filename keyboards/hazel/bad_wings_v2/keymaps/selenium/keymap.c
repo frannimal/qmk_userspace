@@ -108,7 +108,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                        __,  __,  __,  __,  __,  __,   DRAG_SCROLL,  __,  __,  __,  __,  __,
                        __,  __,  __,  __,  __,  __,            __,  __,  __,  __,  __,  __,
 
-                            __,  KC_LCTL,  KC_LALT,            MS_BTN1,  MS_BTN3,  MS_BTN2
+                                      __,  __,  __,            MS_BTN1,  MS_BTN3,  MS_BTN2
     ),
 
 };
@@ -300,7 +300,7 @@ void word_sc_mod(uint16_t keycode) {
 void pointing_device_init_user(void) {
     set_auto_mouse_layer(7);
     set_auto_mouse_enable(true); // always required before the auto mouse feature will work
-    pointing_device_set_cpi(896);
+    pointing_device_set_cpi(800);
 }
 
 // Scroll mode behavior
