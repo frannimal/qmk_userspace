@@ -23,12 +23,12 @@ enum custom_keycodes {
     VIM_PREV,           // Alt+Left; morphs to Shift+Grave when LAlt/LGUI is held
     VIM_NEXT,           // Alt+Right; morphs to Grave when LAlt/LGUI is held
     SHIFT_CAPS,         // one-shot Shift; toggles Caps Word when Shift is held
-    DRAG_SCROLL = SAFE_RANGE, // toggle trackpad scroll mode
-    MACOS = SAFE_RANGE, // toggle macOS mode
-    WRD_BSP,             // Word backspace
-    WRD_LFT,             // Word left
-    WRD_RGT,             // Word right
-    WRD_DEL,             // Word delete
+    DRAG_SCROLL,        // toggle trackpad scroll mode
+    MACOS,              // toggle macOS mode
+    WRD_BSP,            // Word backspace
+    WRD_LFT,            // Word left
+    WRD_RGT,            // Word right
+    WRD_DEL,            // Word delete
 };
 
 // QMK implementation of the Selenium specification.
@@ -360,24 +360,6 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         keymap_config.swap_rctl_rgui = is_mac_mode;
     }
 
-    // OS-dependent stuff
-    if (record->event.pressed) {
-        switch (keycode) {
-            case WRD_LFT:
-                word_sc_mod(KC_LEFT);
-                return false;
-            case WRD_RGT:
-                word_sc_mod(KC_RIGHT);
-                return false;
-            case WRD_BSP:
-                word_sc_mod(KC_BSPC);
-                return false;
-            case WRD_DEL:
-                word_sc_mod(KC_DEL);
-                return false;
-        }
-    }
-
     // Toggle scroll mode when tapping DRAG_SCROLL
     if (keycode == DRAG_SCROLL && record->event.pressed) {
         set_scrolling = !set_scrolling;
@@ -407,6 +389,10 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
             case ODK_3: ODK3_SEQUENCE; return false;
             case ODK_4: ODK4_SEQUENCE; return false;
             case ODK_5: ODK5_SEQUENCE; return false;
+            case WRD_LFT: word_sc_mod(KC_LEFT); return false;
+            case WRD_RGT: word_sc_mod(KC_RIGHT); return false;
+            case WRD_BSP: word_sc_mod(KC_BSPC); return false;
+            case WRD_DEL: word_sc_mod(KC_DEL); return false;
             case VIM_PREV: vim_prev_action(); return false;
             case VIM_NEXT: vim_next_action(); return false;
             case SHIFT_CAPS: shift_caps_press(); return false;
