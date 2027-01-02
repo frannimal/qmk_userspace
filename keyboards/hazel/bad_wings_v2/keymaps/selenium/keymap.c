@@ -8,6 +8,7 @@ enum arsenik_layers {
     _vim_nav,
     _nav_num,
     _num_row,
+    _extra_sc,
     _fn_media,
     _mouse,
 };
@@ -93,7 +94,16 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                                __,  S(KC_SPC),  __,        __,  S(KC_SPC),  KC_RALT
     ),
 
-    // 6. FnMedia layer -- F1..12 + media controls + modifiers on right homerow
+    // 6. Extra left hand shortcuts
+    [_extra_sc] = SELENIUM_LAYOUT(
+        __,  SC_CLON,  SC_CLOS,  SC_DUPL,  SC_MASK,  SC_JOIN,      XX,  KC_MPRV,          KC_VOLU,          KC_BRIU,        KC_SCRL,          __,
+        __,  AS(I),    SC_INSP,  SC_NEWT,  SC_RELO,  AS(R),        XX,  _ALT_T(KC_MPLY),  _CTL_T(KC_MUTE),  _GUI_T(KC_NO),  LSFT_T(KC_PSCR),  __,
+        __,  SC_ACTN,  SC_UNGR,  SC_GROU,  SC_HIDE,  AS(H),        XX,  KC_MNXT,          KC_VOLD,          KC_BRID,        KC_INS,           __,
+
+                                              __,  __,  __,        __,  __,  __
+    ),
+
+    // 7. FnMedia layer -- F1..12 + media controls + modifiers on right homerow
     [_fn_media] = SELENIUM_LAYOUT(
         __,  KC_F1,  KC_F2,   KC_F3,   KC_F4,   MACOS,     XX,  KC_MPRV,          KC_VOLU,          KC_BRIU,        KC_SCRL,          __,
         __,  KC_F5,  KC_F6,   KC_F7,   KC_F8,   XX,        XX,  _ALT_T(KC_MPLY),  _CTL_T(KC_MUTE),  _GUI_T(KC_NO),  LSFT_T(KC_PSCR),  __,
@@ -102,7 +112,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                                  __,  QK_BOOT,  __,        __,  QK_RBT,  __
     ),
 
-    // 7. Mouse layer
+    // 8. Mouse layer
     [_mouse] = SELENIUM_LAYOUT(
                        __,  __,  __,  __,  __,  __,            __,  __,  __,  __,  __,  __,
                        __,  __,  __,  __,  __,  __,   DRAG_SCROLL,  __,  __,  __,  __,  __,
@@ -298,7 +308,7 @@ void word_sc_mod(uint16_t keycode) {
 
 // Activate mouse layer when trackpad is touched
 void pointing_device_init_user(void) {
-    set_auto_mouse_layer(7);
+    set_auto_mouse_layer(8);
     set_auto_mouse_enable(true); // always required before the auto mouse feature will work
     pointing_device_set_cpi(800);
 }

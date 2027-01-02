@@ -140,28 +140,36 @@
 // OS-aware shortcut prefix: Cmd on Mac, Ctrl elsewhere.
 // AS() further adapts the keycode to the active host keyboard layout.
 #ifdef MAC_MODIFIERS
-#    define _SC(kc) G(AS(kc))
+#    define _SC(kc)  G(AS(kc))
+#    define _SSC(kc) LSG(AS(kc))
 #else
-#    define _SC(kc) C(AS(kc))
+#    define _SC(kc)  C(AS(kc))
+#    define _SSC(kc) LCS(AS(kc))
 #endif
 
 #define SC_UNDO  _SC(Z)
 #define SC_CUT   _SC(X)
 #define SC_COPY  _SC(C)
 #define SC_PASTE _SC(V)
-#define SC_REDO  _SC(Y)
-#define SC_CTL_W _SC(W)
+#define SC_REDO  _SSC(Z)
+#define SC_CTL_W C(AS(W))
 #define SC_SAVE  _SC(S)
 #define SC_ALL   _SC(A)
-#define SC_NEWT  _SC(T)
-#define SC_DUPL  _SC(D)
+#define SC_CLON  A(AS(D))
 #define SC_LOCA  _SC(L)
 #define SC_FIND  _SC(F)
 
-#define SC_WBSP  _WMOD(KC_BSPC)
-#define SC_WPRE  _WMOD(KC_LEFT)
-#define SC_WNEX  _WMOD(KC_RIGHT)
-#define SC_WDEL  _WMOD(KC_DEL)
+#define SC_CLOS  _SC(W)
+#define SC_DUPL  _SC(D)
+#define SC_MASK  _SC(M)
+#define SC_JOIN  S(AS(J))
+#define SC_INSP  _SC(I)
+#define SC_NEWT  _SC(T)
+#define SC_RELO  _SC(R)
+#define SC_ACTN  _SC(K)
+#define SC_UNGR  _SSC(G)
+#define SC_GROU  _SC(G)
+#define SC_HIDE  _SC(H)
 
 // Home-row mods (enabled for HT_HOME_ROW_MODS, HT_TWO_THUMB_KEYS and HT_ARSENIK)
 #if defined HT_HOME_ROW_MODS || defined HT_TWO_THUMB_KEYS || defined HT_ARSENIK
@@ -246,7 +254,7 @@
 
 #elif defined HT_HOME_ROW_MODS
 #    define LTHUMB_TUCK   SHIFT_CAPS
-#    define LTHUMB_REACH  LT(_fn_media, _SE_REACH)
+#    define LTHUMB_REACH  LT(_extra_sc, _SE_REACH)
 #    define RTHUMB_REACH  LT(_SE_EXTRA, KC_ENT)
 #    define RTHUMB_TUCK   OSL(_symbols)
 #    define SYM_SHIFT_ALTGR
