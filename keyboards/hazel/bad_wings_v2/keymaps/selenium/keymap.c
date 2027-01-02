@@ -321,6 +321,7 @@ bool set_scrolling = false;
 #define SCROLL_DIVISOR_V 64.0
 
 #define CIRQUE_DEADZONE 1
+#define PRECISION_CURSOR 5
 
 float scroll_accumulated_h = 0;
 float scroll_accumulated_v = 0;
@@ -330,6 +331,13 @@ report_mouse_t pointing_device_task_user(report_mouse_t mouse_report) {
     if (abs(mouse_report.x) <= CIRQUE_DEADZONE && abs(mouse_report.y) <= CIRQUE_DEADZONE) {
         mouse_report.x = 0;
         mouse_report.y = 0;
+    } else {
+        if (abs(mouse_report.x) <= PRECISION_CURSOR ) {
+            mouse_report.x = mouse_report.x / 2;
+        }
+        if (abs(mouse_report.y) <= PRECISION_CURSOR ) {
+            mouse_report.y = mouse_report.y / 2;
+        }
     }
     // Check if drag scrolling is active
     if (set_scrolling) {
