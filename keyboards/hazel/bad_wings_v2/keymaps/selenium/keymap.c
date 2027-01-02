@@ -51,7 +51,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
     // 1. NavLock layer -- sticky NavNum that stays on until deactivated
     [_nav_lock] = SELENIUM_LAYOUT(
-        __,  KC_ESC,    KC_HOME,   KC_UP,     KC_END,    KC_PGUP,         AS(SLSH),  AS(7),  AS(8),  AS(9),  TO(_base),  __,
+        __,  TO(_base), KC_HOME,   KC_UP,     KC_END,    KC_PGUP,         AS(SLSH),  AS(7),  AS(8),  AS(9),  TO(_base),  __,
         __,  AS(EQL),   KC_LEFT,   KC_DOWN,   KC_RGHT,   KC_PGDN,         AS(MINS),  AS(4),  AS(5),  AS(6),  AS(0),      __,
         __,  AS_MONEY,  AS(COLN),  AS(ASTR),  AS(PLUS),  AS(PERC),        AS(COMM),  AS(1),  AS(2),  AS(3),  AS(DOT),    __,
 
@@ -69,11 +69,11 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
     // 3. VimNav layer -- HJKL arrow cluster + mouse scroll + GUI shortcuts (not accessible by default)
     [_vim_nav] = SELENIUM_LAYOUT(
-        __,  XX,       SC_CTL_W,  VIM_PREV,   VIM_NEXT,  SC_NEWT,        KC_HOME,  KC_PGDN,  KC_PGUP,  KC_END,   TO(_nav_lock),  __,
-        __,  SC_ALL,   SC_SAVE,   S(KC_TAB),  KC_TAB,    SC_DUPL,        KC_LEFT,  KC_DOWN,  KC_UP,    KC_RGHT,  SC_LOCA,        __,
-        __,  SC_UNDO,  SC_CUT,    SC_COPY,    SC_PASTE,  SC_REDO,        WRD_BSP,  WRD_LFT,  WRD_RGT,  WRD_DEL,  SC_FIND,        __,
+        __,  TO(_nav_lock), SC_CTL_W,  VIM_PREV,   VIM_NEXT,  SC_NEWT,        KC_HOME,  KC_PGDN,  KC_PGUP,  KC_END,   XX,      __,
+        __,  SC_ALL,        SC_SAVE,   S(KC_TAB),  KC_TAB,    SC_DUPL,        KC_LEFT,  KC_DOWN,  KC_UP,    KC_RGHT,  SC_LOCA, __,
+        __,  SC_UNDO,       SC_CUT,    SC_COPY,    SC_PASTE,  SC_REDO,        WRD_BSP,  WRD_LFT,  WRD_RGT,  WRD_DEL,  SC_FIND, __,
 
-                    VIM_LTHUMB_TUCK,  LT(_fn_media, KC_DEL),  __,        __,  MO(_fn_media),  NAV_RTHUMB_TUCK
+                         VIM_LTHUMB_TUCK,  LT(_fn_media, KC_DEL),  __,        __,  MO(_fn_media),  NAV_RTHUMB_TUCK
     ),
 
     // 4. NavNum layer -- inverted T navigation + numpad
